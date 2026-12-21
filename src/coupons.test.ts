@@ -24,7 +24,9 @@ describe('coupons', () => {
     const offer = { ...coupon, expiresAt: Date.now() + 1 };
     expect(couponDiscount(offer, 1000, offer.expiresAt)).toBe(0);
     expect(couponDiscount(offer, 1000, offer.expiresAt + 1)).toBe(0);
-    expect(couponDiscount(offer, 1000, Date.now())).toBe(100);
+    const observedAt = Date.now();
+    expect(couponDiscount(offer, 1000, observedAt)).toBe(observedAt < offer.expiresAt ? 100 : 0);
+    expect(couponDiscount(offer, 1000, offer.expiresAt - 1)).toBe(100);
   });
 
   it('does not discount a zero subtotal', () => {
